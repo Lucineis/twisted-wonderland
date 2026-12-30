@@ -49,11 +49,10 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.jpg" alt="${m.full}"></div><div class="info">
  <h2 id="pname" tabindex="-1" autofocus>${m.full}</h2><p>${m.title}, ${m.age}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p><blockquote>“${m.quote}”</blockquote>
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
- <h3>Who you are</h3><div class="girl"><div class="pic"></div><div><p>${m.you}</p><p><b>${m.girl.name}</b>${m.girl.job}</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet}.</p></div></div>
+
  <h3>Who he’s mixed up with</h3><ul class="ties">${m.ties.map(k=>`<li><button data-man="${k}" aria-label="Open ${by(k).name}’s page"><img src="img/faces/${k}.jpg" alt=""></button><span><b>${by(k).name}</b><br>${pair(m.id,k)}</span></li>`).join("")}</ul>
  <img class="still" src="img/banners/${m.id}.webp" loading="lazy" alt="${m.full}, ${m.title}">
  <div class="foot"><button class="copy">Copy the link to this page</button></div></div></div>`;
- pic("girls/"+m.id,s=>{const g=$(".girl",dlg);if(!g||location.hash.slice(1)!==m.id)return;const im=new Image;im.src=s;im.alt=m.girl.name;$(".pic",g).replaceChildren(im);g.classList.add("has")});
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | Twisted Wonderland"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
