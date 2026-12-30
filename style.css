@@ -148,3 +148,7 @@ blockquote{margin:1.4rem 0 0;font-style:italic;font-size:1.35rem;line-height:1.3
 .barlink svg{position:static;width:22px;height:22px;fill:none;stroke:#ff6b9d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.barlink ellipse{stroke:#ffd88f}
 .tobar{display:inline-flex;align-items:center;gap:16px;max-width:100%;margin-top:26px;padding:16px 22px 0 16px;border-radius:16px;background:#3a0d28;color:#fbeef4!important;text-align:left;text-decoration:none;border-bottom:7px solid #c58f45;line-height:1.35}
 .tobar svg{flex:none;width:58px;height:auto;margin-bottom:-1px;overflow:visible;transition:transform .25s}.tobar:hover>svg{transform:rotate(-5deg) translateY(-4px)}.tobar span{padding-bottom:14px}.tobar b{display:block;color:#ffd88f;font-size:1.15em}
+
+/* painted map */
+.mapbox svg#mapsvg{box-shadow:0 0 0 4px var(--ink),0 0 0 7px var(--gold),0 16px 36px #0006}
+.pin .d{filter:drop-shadow(0 2px 4px #000a)}
