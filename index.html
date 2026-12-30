@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twisted Wonderland</title>
+<meta name="description" content="Everyone here is mad about you. Eleven men, one tea table, and an empty chair with your name on it.">
+<meta property="og:title" content="Twisted Wonderland">
+<meta property="og:description" content="Everyone here is mad about you. Eleven men, one tea table, and an empty chair with your name on it.">
+<meta property="og:image" content="https://crazy4oat.github.io/twisted-wonderland/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a0f33">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' width='24' height='32' rx='4' fill='%23eef1f6'/><path fill='%23b5122b' d='M16 25C9 19 7 16 7 12.500 7 8 13 7 16 11.500 19 7 25 8 25 12.500 25 16 23 19 16 25z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="top">
+<div class="faces" aria-hidden="true"></div>
+<div class="wrap"><h1>Twisted<br>Wonderland</h1><p>Everyone here is mad about you.</p></div>
+<nav aria-label="Sections"><a href="#table">The men</a><a href="#start">Where to start</a><a href="#map">Map</a><a href="#secrets">Secrets</a></nav>
+</header>
+<main>
+<section class="fall"><div class="wrap">
+<h2>You’re number four hundred and twelve</h2>
+<p>You followed something down a hole that wasn’t there yesterday. They call you Alice here. They call everybody Alice. Four hundred and eleven others fell before you did, and not one of them has gone home.</p>
+<p>Eleven men run the place. They’re handsome, they’re dangerous, and at least one of them has already ruined his own evening over you.</p>
+<h3>Before you sit down</h3>
+<dl>
+<div><dt>Keep your name to yourself</dt><dd>If somebody’s got the whole of it, he can tell you what to do.</dd></div>
+<div><dt>Read the label</dt><dd>EAT ME and DRINK ME both do just what they promise. You’ll get the bill later.</dd></div>
+<div><dt>Be indoors by midnight</dt><dd>A white mist comes out of the west and eats one of your memories. You’ll know it’s near when the crickets stop.</dd></div>
+<div><dt>Don’t talk to the mirrors</dt><dd>There’s a lady in them. She’s lovely, and she’s very reasonable, and you shouldn’t.</dd></div>
+</dl>
+</div></section>
+<section class="lawn" id="table"><div class="wrap"><h2>Tea’s ready</h2><p class="lede">Tap a man to meet him. They all have their own stories, and you’re somebody new in each one.</p></div>
+<div class="table"><div class="cloth" aria-hidden="true"></div></div></section>
+<section class="plum" id="start"><div class="wrap"><h2>What are you in the mood for?</h2><p class="lede">You can play them in any order.</p><div class="mood" role="group" aria-label="Pick a mood"></div><div class="picks" aria-live="polite"></div></div></section>
+<section class="room" id="room"><div class="wrap"><h2>Put two of them in a room</h2><p class="lede">They all know each other, and it hardly ever goes well. Pick any two.</p><div class="guests" role="group" aria-label="Pick two men"></div><div class="scene" aria-live="polite"></div></div></section>
+<section class="map" id="map"><div class="wrap"><h2>The way about</h2><p class="lede">All the signposts are lying. Use this.</p><div class="mapbox"><svg id="mapsvg" viewBox="0 0 400 420" role="group" aria-label="Map of Wonderland">
+<defs><pattern id="chk" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="22" height="22" fill="#eef1f6"/><path d="M0 0h11v11H0zM11 11h11v11H11z" fill="#7d1022"/></pattern><filter id="soft" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<path d="M30 40C90 6 160 22 214 18s130-6 160 40 18 110 22 170-8 130-60 164-150 22-214 16S18 372 12 300 0 82 30 40z" fill="#2f7a5b"/>
+<path d="M238 46c40-24 112-10 118 30s-28 72-70 66-88-72-48-96z" fill="#c7354a"/>
+<g fill="#7d1022"><path d="M268 74V48l8-12 8 12v10h10V38l10-16 10 16v20h10V48l8-12 8 12v26z"/></g><g fill="#f6d5da"><circle cx="258" cy="116" r="4"/><circle cx="340" cy="100" r="4"/><circle cx="326" cy="122" r="4"/><circle cx="256" cy="94" r="4"/></g>
+<path d="M312 164c30-14 72-8 80 26s-2 74-34 78-58-14-62-46 0-50 16-58z" fill="url(#chk)" stroke="#e9b64c" stroke-width="4"/>
+<path d="M54 90c40-44 150-40 176 14s-2 126-54 140-116-8-134-52 -4-86 12-102z" fill="#14463a"/>
+<g fill="#0c3029"><path id="t" d="M70 128l12-30 12 30zM100 100l12-32 12 32zM146 96l12-32 12 32zM60 170l12-30 12 30zM186 116l11-28 11 28zM84 206l12-30 12 30zM140 184l11-28 11 28zM204 196l11-28 11 28zM118 232l11-28 11 28zM178 100l9-24 9 24z"/></g>
+<path d="M40 246c30-14 58 0 62 24s-22 34-48 30-40-42-14-54z" fill="#1c1526"/><path d="M36 262h46M42 254v20M54 254v20M66 254v20" stroke="#e9b64c" stroke-width="3"/>
+<path d="M78 384c6-54 34-76 54-76s52 24 56 74c-30 14-84 14-110 2z" fill="#5a7d6d"/><g fill="#eef1f6"><path d="M96 372v-12a5 5 0 0 1 10 0v12zM112 384v-12a5 5 0 0 1 10 0v12zM146 384v-12a5 5 0 0 1 10 0v12zM162 370v-12a5 5 0 0 1 10 0v12z"/></g>
+<path d="M196 402c0-44 18-58 34-58s34 14 34 56z" fill="#8a6a3a"/><path d="M212 402c0-26 8-34 18-34s18 8 18 34z" fill="#2a0f33"/>
+<path d="M288 360c0-50 16-70 32-70s36 20 38 62c-18 14-50 18-70 8z" fill="#4c7f8a"/><path d="M330 292c-12-18 14-24 4-42" stroke="#8fc3dc" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#f0d9a2" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"><path d="M240 264Q190 250 174 214M240 264Q290 180 296 104M240 264Q300 250 340 214M240 264Q290 280 314 310M240 264Q230 330 228 360M240 264Q170 290 132 336M240 264Q140 268 70 262M240 264Q236 200 224 152M174 214Q130 190 118 146"/></g>
+<g class="mist" filter="url(#soft)" fill="#f4f7fb"><ellipse cx="0" cy="210" rx="44" ry="150"/><ellipse cx="34" cy="214" rx="26" ry="22" opacity=".7"/><ellipse cx="30" cy="318" rx="40" ry="24" opacity=".8"/><ellipse cx="40" cy="120" rx="34" ry="20" opacity=".7"/></g>
+</svg><div class="place" aria-live="polite"></div></div></div></section>
+<section class="cloths" id="secrets"><div class="wrap"><h2>Every mirror’s covered for a reason</h2><p class="lede">These give away the biggest twists. Only pull the cloth off if you’ve finished, or if you can’t help yourself.</p><div class="secrets"></div></div></section>
+</main>
+<footer><div class="wrap"><p>Twisted Wonderland is a series of roleplay stories by Luci, with a lot of thanks to Lewis Carroll. It’s all made up, and everybody in it is an adult.</p></div></footer>
+<dialog id="prof" aria-labelledby="pname"></dialog>
+<script src="links.js"></script><script src="data.js"></script><script src="pairs.js"></script><script src="site.js"></script>
+</body></html>
