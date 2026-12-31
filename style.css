@@ -202,3 +202,11 @@ blockquote{margin:1.8rem 0 0;padding:1.7rem 1.4rem;font-style:italic;font-size:1
 .tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
 /* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.cloth{background:url(img/art/damask-gold.svg) 50% 0/76px,#4a0d2c;border-top-color:#e9b64c}.cloth::before,.cloth::after{background:radial-gradient(circle at 0 50%,#4a0d2c 0 3px,#e9b64c 3px 4px,#6a1a42 4px 12px,#0000 12.5px) 0 0/15px 20px}
+.hand li,.seat{background:linear-gradient(160deg,#42204e,#26102f);color:#f8eedb;box-shadow:inset 0 0 0 4px #331640,inset 0 0 0 5.5px #e0a83e,0 12px 24px #000b}
+.hand li:nth-child(even) svg{color:#ffe3a1}.hand li:nth-child(odd) svg{color:#ff6f86}
+.truth{background:linear-gradient(118deg,#26324f,#3b4a6e 28%,#2b3857 44%,#43547c 58%,#243050);color:#f1f5fc;box-shadow:inset 0 0 34px #0a1024}
+.floor i{background:conic-gradient(#8d7482 25%,#4a0d1c 0 50%,#8d7482 0 75%,#4a0d1c 0) 50% 100%/7rem 7rem}
