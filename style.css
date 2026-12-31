@@ -200,3 +200,5 @@ blockquote{margin:1.8rem 0 0;padding:1.7rem 1.4rem;font-style:italic;font-size:1
 
 /* the painted bottle, straight off the bar */
 .tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
+/* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
+html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
