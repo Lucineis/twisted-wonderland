@@ -27,9 +27,18 @@ face(0);if(!calm)setInterval(()=>{if(!document.hidden&&scrollY<innerHeight&&!dlg
 
 // The table
 const T=$(".table"),black=["spade","club","pawn","hat","watch","pipe","wing"];
-const CUP=['#2f5aa0','#a81029','#17513f','#7a5312','#3b1a63','#2f5aa0'].map((c,i)=>`<svg viewBox="0 0 100 ${i%2?150:170}"><g transform="rotate(${[-20,35,10,-50,60,0][i]} 50 50)"><circle cx="50" cy="50" r="47" fill="#fff" stroke="${c}" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="1.500" stroke-dasharray="2 5"/><path d="M76 42h15a8 8 0 0 1 0 16H76" fill="none" stroke="${c}" stroke-width="6"/><circle cx="50" cy="50" r="28" fill="#fff" stroke="${c}" stroke-width="4"/><circle cx="50" cy="50" r="22" fill="#9a5a24"/><path d="M36 44a16 16 0 0 1 14-10" stroke="#d99a5a" stroke-width="3" fill="none" stroke-linecap="round"/></g>${i%2?`<path d="M20 116l22 5-4 20-22-5zM54 124l18-7 7 18-18 7z" fill="#fff" stroke="#b9c6dc" stroke-width="2"/>`:`<path d="M24 122c10-10 42-10 52 0l-8 24H32z" fill="#d9a052"/><path d="M24 122c8-12 44-12 52 0-8 8-44 8-52 0z" fill="${c}"/>`}</svg>`);
+const cup=(c,a)=>`<g transform="rotate(${a} 50 50)"><circle cx="50" cy="50" r="47" fill="url(#pl)" stroke="#c08a35" stroke-width="1.500"/><circle cx="50" cy="50" r="42" fill="none" stroke="${c}" stroke-width="5"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ffe29a" stroke-width="2.500" stroke-dasharray=".1 6" stroke-linecap="round"/><path d="M74 42c18-6 22 22 1 16" fill="none" stroke="#c08a35" stroke-width="6.500"/><path d="M74 42c18-6 22 22 1 16" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="28" fill="url(#pl)" stroke="#c08a35" stroke-width="2"/><circle cx="50" cy="50" r="22.500" fill="url(#te)"/><path d="M35 45a16 16 0 0 1 13-10" stroke="#ffd9a0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/></g>`;
+const DEF='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pl" cx=".38" cy=".3"><stop stop-color="#fff"/><stop offset=".7" stop-color="#eef1f8"/><stop offset="1" stop-color="#c3cde0"/></radialGradient><radialGradient id="te" cx=".45" cy=".4"><stop stop-color="#d07a2e"/><stop offset="1" stop-color="#5e2a0c"/></radialGradient><radialGradient id="gl"><stop stop-color="#fff3b8"/><stop offset=".25" stop-color="#ffc64d" stop-opacity=".75"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient><radialGradient id="go" cx=".35" cy=".3"><stop stop-color="#fff3c4"/><stop offset=".5" stop-color="#d99b34"/><stop offset="1" stop-color="#7a4d12"/></radialGradient></defs></svg>';
+document.body.insertAdjacentHTML("afterbegin",DEF);
+const candle='<circle cx="50" cy="50" r="38" fill="url(#go)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#7a4d12" stroke-width="1.500"/><circle cx="50" cy="50" r="19" fill="#fff7e6" stroke="#d9c7a0"/><g class="flame"><circle cx="50" cy="50" r="68" fill="url(#gl)"/><path d="M50 34c9 9 10 24 0 27-10-3-9-18 0-27z" fill="#ff9d2e"/><path d="M50 43c5 5 5 13 0 15-5-2-5-10 0-15z" fill="#fff6c9"/></g>';
+const cake=(c,x)=>`<g transform="translate(${x} 128)"><circle r="17" fill="#fff" stroke="#c08a35" stroke-width="1.500"/><circle r="12.500" fill="${c}"/><circle r="12.500" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" opacity=".8"/><circle r="4" fill="#c4142f"/><circle cx="-1.300" cy="-1.300" r="1.200" fill="#fff"/></g>`;
+const CUP=[`<svg viewBox="0 0 100 148">${cup("#2f5aa0",-20)}${cake("#f6b9c8",30)}${cake("#fbe3a6",70)}</svg>`,`<svg viewBox="0 0 100 100">${candle}</svg>`,`<svg viewBox="0 0 100 148">${cup("#17513f",30)}${cake("#c9b3e6",30)}${cake("#f6b9c8",70)}</svg>`,`<svg viewBox="0 0 100 100">${candle}</svg>`,`<svg viewBox="0 0 100 148">${cup("#a81029",-60)}${cake("#fbe3a6",30)}${cake("#bfe3c8",70)}</svg>`,`<svg viewBox="0 0 100 100">${cup("#5b2570",10)}</svg>`];
+document.querySelectorAll(".hand li").forEach(l=>l.insertAdjacentHTML("afterbegin",icon(l.dataset.s)+icon(l.dataset.s)));
+// Petals and playing cards, falling down the hole with you
+const RAIN=$(".rain"),petal='<svg viewBox="0 0 40 40"><path d="M20 2c16 6 20 22 8 34C10 38 0 22 6 10c4-6 9-9 14-8z" fill="#b5122b"/><path d="M20 6c8 8 10 18 6 28" stroke="#ff6a78" stroke-width="2" fill="none" opacity=".6"/></svg>',flat=k=>`<svg viewBox="0 0 50 70"><rect x="1" y="1" width="48" height="68" rx="6" fill="#fffaf0" stroke="#c08a35" stroke-width="2"/><g color="${k==="heart"||k==="diamond"?"#b5122b":"#241029"}">${icon(k,'x="12" y="22" width="26" height="26"').replace('aria-hidden="true"',"")}</g></svg>`;
+[["heart",80,34,-6],["spade",10,28,-12],["diamond",58,24,-17]].forEach(([k,x,w,d],i)=>RAIN.insertAdjacentHTML("beforeend",`<i style="--x:${x}%;--w:${w}px;--t:${17+i*3}s;--d:${d}s;--s:${i%2?80:-50}px;--r:${i%2?420:-380}deg">${flat(k)}</i>`));
 MEN.forEach((m,i)=>{const a=document.createElement("a");a.href="#"+m.id;a.className=`seat ${i%2?"r":"l"}${black.includes(m.icon)?" black":""}`;a.style.gridRow=(i>>1)+1;
- a.innerHTML=`<img src="img/men/${m.id}.jpg" alt="" ${i>3?'loading="lazy"':""}><span class="pip">${icon(m.icon)}</span><span class="name">${m.name}</span><span class="role">${m.title}</span>`;T.append(a)});
+ a.innerHTML=`<span class="pip">${icon(m.icon)}</span><span class="shot gild"><img src="img/men/${m.id}.jpg" alt="" ${i>3?'loading="lazy"':""}></span><span class="name">${m.name}</span><span class="role">${m.title}</span>`;T.append(a)});
 CUP.forEach((c,i)=>{const d=document.createElement("div");d.className="setting";d.style.gridRow=i+1;d.setAttribute("aria-hidden","true");d.innerHTML=c;T.append(d)});
 const you=document.createElement("form");you.className="seat r you";you.style.gridRow=6;T.append(you);
 const store=v=>{try{if(v===undefined)return localStorage.getItem("tw-name");v===null?localStorage.removeItem("tw-name"):localStorage.setItem("tw-name",v)}catch{return null}};
@@ -46,12 +55,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(
 let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const link=(window.BOT_LINKS||{})[m.id];dlg.style.setProperty("--tint",m.tint);
- dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.jpg" alt="${m.full}"></div><div class="info">
- <h2 id="pname" tabindex="-1" autofocus>${m.full}</h2><p>${m.title}, ${m.age}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p><blockquote>“${m.quote}”</blockquote>
+ dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><div class="shot gild"><img src="img/men/${m.id}.jpg" alt="${m.full}"></div></div><div class="info">
+ <h2 id="pname" tabindex="-1" autofocus>${m.full}</h2><p>${m.title}, ${m.age}</p><img class="fl" src="img/art/flourish.svg" alt=""><p class="hook">${m.hook}</p><p class="about">${m.about}</p><blockquote>“${m.quote}”</blockquote>
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
 
  <h3>Who he’s mixed up with</h3><ul class="ties">${m.ties.map(k=>`<li><button data-man="${k}" aria-label="Open ${by(k).name}’s page"><img src="img/faces/${k}.jpg" alt=""></button><span><b>${by(k).name}</b><br>${pair(m.id,k)}</span></li>`).join("")}</ul>
- <img class="still" src="img/banners/${m.id}.webp" loading="lazy" alt="${m.full}, ${m.title}">
+ <div class="banner gild"><img class="still" src="img/banners/${m.id}.webp" loading="lazy" alt="${m.full}, ${m.title}"></div>
  <div class="foot"><button class="copy">Copy the link to this page</button></div></div></div>`;
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | Twisted Wonderland"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
@@ -62,12 +71,13 @@ addEventListener("hashchange",show);show();
 // Moods
 const mb=$(".mood");
 function mood(k){mb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)).map(m=>`<li><button data-man="${m.id}"><img src="img/faces/${m.id}.jpg" alt="" loading="lazy"><span><b>${m.name}</b><span>${m.hook}</span></span></button></li>`).join("")}</ul>`}
+ $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)).map(m=>`<li><button data-man="${m.id}"><span class="shot gild"><img src="img/faces/${m.id}.jpg" alt="" loading="lazy"></span><span><b>${m.name}</b><span>${m.hook}</span></span></button></li>`).join("")}</ul>`}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("brat");
 
 // Two in a room
 const gs=$(".guests");let two=["valentin","jinx"];
 function room(){gs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",two.includes(b.dataset.g)));
+ $(".pair").innerHTML=[0,1].map(i=>`<div class="oval">${two[i]?`<img src="img/men/${two[i]}.jpg" alt="">`:"<i></i>"}</div>`).join('<span class="amp">&amp;</span>');
  $(".scene").innerHTML=two.length<2?`<h3>${by(two[0]).name} and who?</h3><p>Pick one more.</p>`:`<h3>${by(two[0]).name} and ${by(two[1]).name}</h3><p>${pair(...two)}</p>`}
 MEN.forEach(m=>{const b=document.createElement("button");b.dataset.g=m.id;b.innerHTML=`<img src="img/faces/${m.id}.jpg" alt="" loading="lazy">${m.name}`;
  b.onclick=()=>{if(two.includes(m.id)){if(two.length>1)two=two.filter(x=>x!==m.id)}else two=two.length>1?[m.id]:[...two,m.id];room()};gs.append(b)});room();
@@ -82,4 +92,4 @@ for(const p of PLACES){const g=document.createElementNS(NS,"g");g.setAttribute("
 place(PLACES[0]);
 
 // Covered mirrors
-const sc=$(".secrets");SECRETS.forEach(s=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");b.innerHTML=`<h3>${s.q}</h3><p class="cover">${s.w}. Tap to pull off the cloth.</p><p class="truth">${s.a}</p>`;b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");sc.append(b)});
+const sc=$(".secrets");SECRETS.forEach(s=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");b.innerHTML=`<h3>${s.q}</h3><span class="glass"><span class="truth">${s.a}</span><span class="drape">${s.w}.<br>Tap to pull off the cloth.</span></span>`;b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");sc.append(b)});
