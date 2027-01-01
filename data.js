@@ -75,3 +75,6 @@ window.SECRETS=[
 {q:"What’s really in the graves?",w:"Spoils Ambrose and Lorcan",a:"They aren’t dead. They’re waiting for somebody to call them by their real names. Ambrose has all the graves, Lorcan has all the names, and the two of them have never once talked about it."}
 ];
 window.MOODS={brat:["I want a brat","Start with Valentin. He’s sulking about his cherries already."],funny:["Make me laugh","Start with Cormac. There’s a hedgehog in a dressing gown."],sweet:["Be nice to me","Start with Ambrose. He’ll warm your feet up."],mean:["Be mean to me","Start with Alistair. He’s keeping a list."],dark:["Scare me a bit","Start with Isidore, and don’t tell him anything."],cry:["Make me cry","Start with Rhydian. Bring tissues, and a book."]};
+
+// Men with their own painted wall in img/frames
+window.FRAMED=MEN.map(m=>m.id);

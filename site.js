@@ -54,8 +54,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(
 // Each man's own page
 let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
- const link=(window.BOT_LINKS||{})[m.id];dlg.style.setProperty("--tint",m.tint);
- dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><div class="shot gild"><img src="img/men/${m.id}.jpg" alt="${m.full}"></div></div><div class="info">
+ const link=(window.BOT_LINKS||{})[m.id];dlg.style.setProperty("--tint",m.tint);dlg.className=FRAMED.includes(m.id)?"painted f-"+m.id:"";
+ dlg.innerHTML=`<div class="bar"><button class="close" aria-label="Close">×</button></div><div class="prof"><div class="pic"><div class="shot gild"><img src="img/men/${m.id}.jpg" alt="${m.full}"></div></div><div class="info">
  <h2 id="pname" tabindex="-1" autofocus>${m.full}</h2><p>${m.title}, ${m.age}</p><img class="fl" src="img/art/flourish.svg" alt=""><p class="hook">${m.hook}</p><p class="about">${m.about}</p><blockquote>“${m.quote}”</blockquote>
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
 
