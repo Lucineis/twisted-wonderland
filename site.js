@@ -60,7 +60,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
 
  <h3>Who he’s mixed up with</h3><ul class="ties">${m.ties.map(k=>`<li><button data-man="${k}" aria-label="Open ${by(k).name}’s page"><img src="img/faces/${k}.jpg" alt=""></button><span><b>${by(k).name}</b><br>${pair(m.id,k)}</span></li>`).join("")}</ul>
- <div class="banner gild"><img class="still" src="img/banners/${m.id}.webp" loading="lazy" alt="${m.full}, ${m.title}"></div>
+ <div class="banner gild"><img class="still" src="img/banners/${m.id}.webp?v=2" loading="lazy" alt="${m.full}, ${m.title}"></div>
  <div class="foot"><button class="copy">Copy the link to this page</button></div></div></div>`;
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | Twisted Wonderland"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();

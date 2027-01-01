@@ -303,3 +303,4 @@ footer{background:linear-gradient(#0007,#000b),url(img/frames/mirror-mid.webp) 5
 .f-forest{--f1:url(img/frames/forest-top-xl.webp);--f2:url(img/frames/forest-mid-xl.webp);--f3:url(img/frames/forest-bot-xl.webp)}
 .f-mirror{--f1:url(img/frames/mirror-top-xl.webp);--f2:url(img/frames/mirror-mid-xl.webp);--f3:url(img/frames/mirror-bot-xl.webp)}
 }
+@media(max-width:759px){.painted .info .banner{margin-inline:-1.9rem}}
