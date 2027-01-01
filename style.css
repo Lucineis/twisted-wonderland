@@ -283,3 +283,23 @@ footer{background:linear-gradient(#0007,#000b),url(img/frames/mirror-mid.webp) 5
  .f-mood .mood{display:grid;grid-template-columns:1fr 1fr;margin-inline:-.5rem}.f-mood .mood button{padding:.75rem .2rem;font-size:1rem;white-space:nowrap}
  .f-ball .guests button{width:calc((100% - 1rem)/3)}.f-ball .scene p,.f-ball .lede{padding-inline:.5rem;font-size:1.12rem}
 }
+
+/* crisp painted walls for big screens, phones keep the small ones */
+@media(min-width:1000px){
+.f-valentin{--f1:url(img/frames/valentin-top-xl.webp);--f2:url(img/frames/valentin-mid-xl.webp);--f3:url(img/frames/valentin-bot-xl.webp)}
+.f-casimir{--f1:url(img/frames/casimir-top-xl.webp);--f2:url(img/frames/casimir-mid-xl.webp);--f3:url(img/frames/casimir-bot-xl.webp)}
+.f-lorcan{--f1:url(img/frames/lorcan-top-xl.webp);--f2:url(img/frames/lorcan-mid-xl.webp);--f3:url(img/frames/lorcan-bot-xl.webp)}
+.f-jinx{--f1:url(img/frames/jinx-top-xl.webp);--f2:url(img/frames/jinx-mid-xl.webp);--f3:url(img/frames/jinx-bot-xl.webp)}
+.f-lysander{--f1:url(img/frames/lysander-top-xl.webp);--f2:url(img/frames/lysander-mid-xl.webp);--f3:url(img/frames/lysander-bot-xl.webp)}
+.f-ambrose{--f1:url(img/frames/ambrose-top-xl.webp);--f2:url(img/frames/ambrose-mid-xl.webp);--f3:url(img/frames/ambrose-bot-xl.webp)}
+.f-cormac{--f1:url(img/frames/cormac-top-xl.webp);--f2:url(img/frames/cormac-mid-xl.webp);--f3:url(img/frames/cormac-bot-xl.webp)}
+.f-hole{--f1:url(img/frames/hole-top-xl.webp);--f2:url(img/frames/hole-mid-xl.webp);--f3:url(img/frames/hole-bot-xl.webp)}
+.f-alistair{--f1:url(img/frames/alistair-top-xl.webp);--f2:url(img/frames/alistair-mid-xl.webp);--f3:url(img/frames/alistair-bot-xl.webp)}
+.f-rhydian{--f1:url(img/frames/rhydian-top-xl.webp);--f2:url(img/frames/rhydian-mid-xl.webp);--f3:url(img/frames/rhydian-bot-xl.webp)}
+.f-jack{--f1:url(img/frames/jack-top-xl.webp);--f2:url(img/frames/jack-mid-xl.webp);--f3:url(img/frames/jack-bot-xl.webp)}
+.f-isidore{--f1:url(img/frames/isidore-top-xl.webp);--f2:url(img/frames/isidore-mid-xl.webp);--f3:url(img/frames/isidore-bot-xl.webp)}
+.f-mood{--f1:url(img/frames/mood-top-xl.webp);--f2:url(img/frames/mood-mid-xl.webp);--f3:url(img/frames/mood-bot-xl.webp)}
+.f-ball{--f1:url(img/frames/ball-top-xl.webp);--f2:url(img/frames/ball-mid-xl.webp);--f3:url(img/frames/ball-bot-xl.webp)}
+.f-forest{--f1:url(img/frames/forest-top-xl.webp);--f2:url(img/frames/forest-mid-xl.webp);--f3:url(img/frames/forest-bot-xl.webp)}
+.f-mirror{--f1:url(img/frames/mirror-top-xl.webp);--f2:url(img/frames/mirror-mid-xl.webp);--f3:url(img/frames/mirror-bot-xl.webp)}
+}
